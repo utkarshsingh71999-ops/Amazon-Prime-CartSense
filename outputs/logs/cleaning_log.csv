@@ -1,0 +1,19 @@
+Step,Description,Rows_Affected,Details
+0_Load_Raw_Data,Loaded raw source file for cleaning (read-only).,1000,"Columns: Session_ID, User_ID, Session_Date, Prime_Member_Status, Device_Type, Traffic_Source, Session_Duration_Mins, Items_in_Cart, Total_Cart_Value, Drop_off_Stage"
+1_Remove_Duplicates,Removed 15 duplicate Session_ID record(s) (kept first occurrence). 0 were conflicting (none found — all were exact duplicates).,15,Exact duplicates removed: 15; conflicting: 0
+2_Standardize_Prime_Member_Status,Trimmed whitespace and standardized capitalization for Prime_Member_Status.,12,Mapped variants to canonical PRD values for Prime_Member_Status.
+2_Standardize_Device_Type,Trimmed whitespace and standardized capitalization for Device_Type.,23,Mapped variants to canonical PRD values for Device_Type.
+2_Standardize_Traffic_Source,Trimmed whitespace and standardized capitalization for Traffic_Source.,19,Mapped variants to canonical PRD values for Traffic_Source.
+2_Standardize_Drop_off_Stage,Trimmed whitespace and standardized capitalization for Drop_off_Stage.,10,Mapped variants to canonical PRD values for Drop_off_Stage.
+3_Missing_Categorical_Prime_Member_Status,Replaced blank Prime_Member_Status values with 'Unknown'.,10,Rows with blank Prime_Member_Status set to Unknown.
+3_Missing_Categorical_Device_Type,Replaced blank Device_Type values with 'Unknown'.,20,Rows with blank Device_Type set to Unknown.
+3_Missing_Categorical_Traffic_Source,Replaced blank Traffic_Source values with 'Unknown'.,40,Rows with blank Traffic_Source set to Unknown.
+3_Missing_Categorical_Drop_off_Stage,Replaced blank Drop_off_Stage values with 'Unknown'.,0,Rows with blank Drop_off_Stage set to Unknown.
+4_Standardize_Dates,Converted mixed date formats (MM/DD/YYYY) to YYYY-MM-DD.,20,US-format dates converted: 20; ISO dates already correct: 965.
+5_Convert_Numerics,"Converted duration, cart value, and items to numeric; missing preserved as NaN.",0,No missing numerical values were filled with 0 (preserved per PRD rule 6).
+6a_Duration_Outlier_Flag,"Duration_Flag = 'Outlier' if duration > 180 mins, else 'OK'.",6,6 session(s) flagged as duration outliers (> 180 mins).
+6b_Value_Outlier_Flag,"Value_Flag = 'Outlier' if value < 0.0 OR value > 1000.0 OR items > 20, else 'OK'. (Per PRD formula; missing values are not <0 or >1000, so they depend only on items>20.)",11,11 row(s) flagged as value outliers (negative / > $1000.0 / > 20 items).
+6c_Value_Missing_Flag,Value_Missing = 1 if Items_in_Cart > 0 and Total_Cart_Value is blank.,18,18 cart session(s) have items but no cart value (excluded from value calcs only).
+7_Helper_Columns,"Added Stage_Order, Is_Cart_Session, Is_Abandoned helper columns.",985,"Stage_Order: 1..6 per funnel ['Homepage', 'Product Page', 'Cart', 'Checkout', 'Payment', 'Success']; Is_Cart_Session: 668 cart sessions; Is_Abandoned: 336 abandoned cart sessions."
+8_Segmentation,Assigned each session to one of the five PRD segments (plus Unknown-Value Abandoners for audit).,985,"Segment counts: {'Purchasers': 332, 'Browsers': 317, 'Mid-Value Abandoners': 165, 'Low-Value Abandoners': 135, 'High-Value Abandoners': 27, 'Unknown-Value Abandoners': 9}"
+9_Record_Counts,Recorded before/after cleaning row counts.,15,Before: 1000; After: 985; Removed: 15.

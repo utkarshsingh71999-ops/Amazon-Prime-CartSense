@@ -1,0 +1,190 @@
+======================================================================
+EXPLORATORY DATA ANALYSIS REPORT
+Amazon Prime CartSense — Cart Abandonment Analytics
+Source: /data/user/0/ai.antigem/files/home/projects/Amazon_Prime_CartSense/data/raw/prime_cart_sessions.csv
+======================================================================
+
+Total rows:   1000
+Total columns: 10
+
+COLUMN PROFILES
+----------------------------------------------------------------------
+  Column: Session_ID
+    Missing (blank): 0
+    Unique values:   985
+    Top values:
+      'S883245': 2
+      'S953250': 2
+      'S729737': 2
+      'S965063': 2
+      'S619077': 2
+      'S758031': 2
+      'S777191': 2
+      'S752365': 2
+      'S895972': 2
+      'S584300': 2
+
+  Column: User_ID
+    Missing (blank): 0
+    Unique values:   540
+    Top values:
+      'U522091': 6
+      'U960479': 5
+      'U666702': 5
+      'U340233': 5
+      'U221323': 5
+      'U192272': 4
+      'U593418': 4
+      'U688016': 4
+      'U178772': 4
+      'U959152': 4
+
+  Column: Session_Date
+    Missing (blank): 0
+    Unique values:   44
+    Top values:
+      '2025-10-29': 44
+      '2025-10-26': 41
+      '2025-10-08': 40
+      '2025-10-15': 39
+      '2025-10-18': 38
+      '2025-10-24': 38
+      '2025-10-13': 37
+      '2025-10-07': 37
+      '2025-10-19': 36
+      '2025-10-11': 35
+
+  Column: Prime_Member_Status
+    Missing (blank): 11
+    Unique values:   5
+    Top values:
+      'Prime': 544
+      'Non-Prime': 433
+      'prime': 9
+      'non-prime': 3
+
+  Column: Device_Type
+    Missing (blank): 20
+    Unique values:   9
+    Top values:
+      'Mobile App': 346
+      'Desktop': 304
+      'Mobile Web': 210
+      'Tablet': 96
+      'desktop': 10
+      'mobile app': 7
+      'mobile web': 6
+      'tablet': 1
+
+  Column: Traffic_Source
+    Missing (blank): 41
+    Unique values:   18
+    Top values:
+      'Direct': 261
+      'Organic Search': 258
+      'Paid Search': 136
+      'Email': 114
+      'Social Media': 99
+      'Affiliate': 56
+      'DIRECT': 7
+      'ORGANIC SEARCH': 6
+      ' Direct ': 6
+      ' Organic Search ': 5
+
+  Column: Session_Duration_Mins
+    Missing (blank): 31
+    Unique values:   271
+    Numeric range:   0.4 to 683.0
+    Non-numeric:     0
+
+  Column: Items_in_Cart
+    Missing (blank): 0
+    Unique values:   10
+    Numeric range:   0 to 120
+    Non-numeric:     0
+
+  Column: Total_Cart_Value
+    Missing (blank): 18
+    Unique values:   628
+    Numeric range:   -59.97 to 25000.0
+    Non-numeric:     0
+
+  Column: Drop_off_Stage
+    Missing (blank): 0
+    Unique values:   11
+    Top values:
+      'Success': 333
+      'Product Page': 222
+      'Cart': 177
+      'Checkout': 101
+      'Homepage': 100
+      'Payment': 57
+      'success': 3
+      'cart': 3
+      'homepage': 2
+      'payment': 1
+
+----------------------------------------------------------------------
+DUPLICATE ANALYSIS
+----------------------------------------------------------------------
+Rows with duplicate Session_ID: 30
+Unique Session_IDs that are duplicated: 15
+Exact duplicate records:   15 Session_IDs
+Conflicting records:       0 Session_IDs
+
+----------------------------------------------------------------------
+DATE FORMAT ANALYSIS (Session_Date)
+----------------------------------------------------------------------
+YYYY-MM-DD (ISO):  980
+MM/DD/YYYY (US):   20
+Other/unknown:     0
+
+----------------------------------------------------------------------
+DROP-OFF STAGE VALUES (raw, before cleaning)
+----------------------------------------------------------------------
+  'Success': 333
+  'Product Page': 222
+  'Cart': 177
+  'Checkout': 101
+  'Homepage': 100
+  'Payment': 57
+  'success': 3
+  'cart': 3
+  'homepage': 2
+  'payment': 1
+  'product page': 1
+
+----------------------------------------------------------------------
+PRIME MEMBER STATUS VALUES (raw, before cleaning)
+----------------------------------------------------------------------
+  'Prime': 544
+  'Non-Prime': 433
+  '': 11
+  'prime': 9
+  'non-prime': 3
+
+----------------------------------------------------------------------
+DURATION OUTLIERS (>180 mins)
+----------------------------------------------------------------------
+Sessions with duration > 180 mins: 6
+Values: [363.0, 564.0, 603.0, 620.0, 623.0, 683.0]
+
+----------------------------------------------------------------------
+CART VALUE OUTLIERS & NEGATIVES
+----------------------------------------------------------------------
+Negative cart values: 3  -> [-59.97, -59.97, -59.97]
+Cart values > 1000:   5 -> [9999.99, 14250.0, 14250.0, 25000.0, 25000.0]
+
+----------------------------------------------------------------------
+ITEM COUNT OUTLIERS (>20 items)
+----------------------------------------------------------------------
+Sessions with > 20 items: 3 -> [55, 80, 120]
+
+----------------------------------------------------------------------
+BLANK CART VALUE WITH ITEMS > 0
+----------------------------------------------------------------------
+Count: 18
+
+======================================================================
+END OF EDA REPORT
+======================================================================

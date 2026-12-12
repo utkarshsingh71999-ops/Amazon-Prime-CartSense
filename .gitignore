@@ -1,0 +1,48 @@
+# AntiGem — Amazon Prime CartSense Analytics
+# Git ignore file
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS generated
+Thumbs.db
+
+# Temporary / cache files
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
+
+# Streamlit
+.streamlit/secrets.toml
+
+# NOTE: The following deliverables are intentionally TRACKED in Git:
+#   data/raw/prime_cart_sessions.csv   (original source dataset)
+#   data/processed/cleaned_sessions.csv (approved processed deliverable)
+#   data/database/cartsense.db          (SQLite database)
+#   outputs/excel/CartSense_Analytics_Report.xlsx (Excel workbook)
+#   outputs/reports/executive_summary.pdf (PDF report)
+#   outputs/reports/recommendations.md  (recommendations)
+#   sql/, docs/, dashboard/, src/, tests/, config/ (source code)
+#   outputs/logs/cleaning_log.csv       (cleaning log)
+#   outputs/logs/validation_results.txt (validation results)
+#   outputs/logs/eda_report.txt         (EDA report)
+
